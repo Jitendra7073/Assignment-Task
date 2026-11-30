@@ -1,0 +1,26 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/07teuw969f0ag.js"
+3:"/_next/static/chunks/3htd_euzu5t93.js"
+4:"/_next/static/chunks/1hyirul0penwg.js"
+5:I[44636,["$2","$3","$4"],"Providers"]
+6:I[39756,["$2","$3","$4"],"default"]
+7:I[37457,["$2","$3","$4"],"default"]
+c:I[97367,["$2","$3","$4"],"OutletBoundary"]
+d:"$Sreact.suspense"
+10:"ViewportBoundary"
+11:I[97367,["$2","$3","$4"],"$10"]
+12:"MetadataBoundary"
+13:I[97367,["$2","$3","$4"],"$12"]
+:HL["/_next/static/chunks/2ymgm29j6peim.css","style"]
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":["$Lb",null,["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":"$@f","v":null,"s":"$9"}}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2ymgm29j6peim.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/07teuw969f0ag.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/3htd_euzu5t93.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/1hyirul0penwg.js","async":true}]],["$","html",null,{"lang":"en","children":["$","body",null,{"className":"antialiased","children":["$","$L5",null,{"children":["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]}]}]]}],"p":"$@8","v":null,"s":"$9"},"c":"$Qa"},"h":{"r":["$","$1","h",{"children":[null,["$","$L11",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"HMS 360 · Admin Dashboard"}],["$","meta","1",{"name":"description","content":"Multi-tenant Hospital Management System Dashboard"}]]}]}],null]}],null]}],"p":"$@14","v":null,"s":"$9"}},"a":"$@15","u":"$@16","b":"BESEK8HOksMer9pBJ8wzu"}
+b:E{"digest":"NEXT_REDIRECT;replace;/dashboard;307;"}
+e:null
+9:300
+16:true
+9:C
+15:0
+8:"$undefined"
+14:"$undefined"
+f:"$undefined"

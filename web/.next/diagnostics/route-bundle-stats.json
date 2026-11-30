@@ -1,0 +1,61 @@
+[
+  {
+    "route": "/dashboard",
+    "firstLoadUncompressedJsBytes": 1072796,
+    "firstLoadChunkPaths": [
+      ".next\\static\\chunks\\07teuw969f0ag.js",
+      ".next\\static\\chunks\\3htd_euzu5t93.js",
+      ".next\\static\\chunks\\1hyirul0penwg.js",
+      ".next\\static\\chunks\\140826yyc6lad.js",
+      ".next\\static\\chunks\\3yv8hnxr2sadx.js",
+      ".next\\static\\chunks\\3b3-i7u7clpyy.js",
+      ".next\\static\\chunks\\2rv5jvl35qh22.js",
+      ".next\\static\\chunks\\39_j1bdzreq0m.js",
+      ".next\\static\\chunks\\2u-21x0v-h4my.js",
+      ".next\\static\\chunks\\turbopack-2u1d16houkiyo.js"
+    ]
+  },
+  {
+    "route": "/login",
+    "firstLoadUncompressedJsBytes": 552966,
+    "firstLoadChunkPaths": [
+      ".next\\static\\chunks\\07teuw969f0ag.js",
+      ".next\\static\\chunks\\3htd_euzu5t93.js",
+      ".next\\static\\chunks\\1hyirul0penwg.js",
+      ".next\\static\\chunks\\3c_6o72-9zc7l.js",
+      ".next\\static\\chunks\\3b3-i7u7clpyy.js",
+      ".next\\static\\chunks\\2rv5jvl35qh22.js",
+      ".next\\static\\chunks\\39_j1bdzreq0m.js",
+      ".next\\static\\chunks\\2u-21x0v-h4my.js",
+      ".next\\static\\chunks\\turbopack-2u1d16houkiyo.js"
+    ]
+  },
+  {
+    "route": "/",
+    "firstLoadUncompressedJsBytes": 542730,
+    "firstLoadChunkPaths": [
+      ".next\\static\\chunks\\07teuw969f0ag.js",
+      ".next\\static\\chunks\\3htd_euzu5t93.js",
+      ".next\\static\\chunks\\1hyirul0penwg.js",
+      ".next\\static\\chunks\\3b3-i7u7clpyy.js",
+      ".next\\static\\chunks\\2rv5jvl35qh22.js",
+      ".next\\static\\chunks\\39_j1bdzreq0m.js",
+      ".next\\static\\chunks\\2u-21x0v-h4my.js",
+      ".next\\static\\chunks\\turbopack-2u1d16houkiyo.js"
+    ]
+  },
+  {
+    "route": "/_not-found",
+    "firstLoadUncompressedJsBytes": 542730,
+    "firstLoadChunkPaths": [
+      ".next\\static\\chunks\\07teuw969f0ag.js",
+      ".next\\static\\chunks\\3htd_euzu5t93.js",
+      ".next\\static\\chunks\\1hyirul0penwg.js",
+      ".next\\static\\chunks\\3b3-i7u7clpyy.js",
+      ".next\\static\\chunks\\2rv5jvl35qh22.js",
+      ".next\\static\\chunks\\39_j1bdzreq0m.js",
+      ".next\\static\\chunks\\2u-21x0v-h4my.js",
+      ".next\\static\\chunks\\turbopack-2u1d16houkiyo.js"
+    ]
+  }
+]
