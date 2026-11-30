@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif">
+  <rect width="1200" height="380" rx="20" fill="#F8FAFC"/>
+  <text x="48" y="48" font-size="22" font-weight="700" fill="#0F294D">Tenant-Aware Global Cache &amp; Isolation Flow</text>
+  <text x="48" y="72" font-size="13" fill="#64748B">Every GET endpoint is isolated by JWT hospitalId BEFORE cache lookup or database execution</text>
+
+  <!-- Step 1 -->
+  <rect x="48" y="135" width="190" height="90" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="64" y="168" font-size="13" font-weight="700" fill="#0F294D">1. HTTP GET</text>
+  <text x="64" y="190" font-size="11" fill="#64748B">/dashboard/summary</text>
+  <text x="64" y="208" font-size="11" fill="#64748B">?from=...&amp;to=...</text>
+
+  <line x1="238" y1="180" x2="278" y2="180" stroke="#64748B" stroke-width="2"/>
+  <polygon points="278,174 290,180 278,186" fill="#64748B"/>
+
+  <!-- Step 2 -->
+  <rect x="292" y="135" width="210" height="90" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="308" y="168" font-size="13" font-weight="700" fill="#1E3A8A">2. JwtAuth + Roles</text>
+  <text x="308" y="190" font-size="11" fill="#2563EB">Verify Bearer JWT</text>
+  <text x="308" y="208" font-size="11" fill="#2563EB">Check @Roles(ADMIN)</text>
+
+  <line x1="502" y1="180" x2="542" y2="180" stroke="#2563EB" stroke-width="2"/>
+  <polygon points="542,174 554,180 542,186" fill="#2563EB"/>
+
+  <!-- Step 3 -->
+  <rect x="556" y="125" width="260" height="110" rx="12" fill="#FFFFFF" stroke="#0F294D" stroke-width="2"/>
+  <text x="574" y="156" font-size="13" font-weight="700" fill="#0F294D">3. TenantCacheInterceptor</text>
+  <text x="574" y="178" font-size="11" fill="#475569">Builds isolated key:</text>
+  <rect x="572" y="188" width="228" height="30" rx="6" fill="#F1F5F9"/>
+  <text x="582" y="207" font-size="11" font-weight="600" fill="#0F294D">hospital:{hospitalId}:{url}</text>
+
+  <!-- Branch HIT -->
+  <path d="M 816 155 L 885 110" stroke="#10B981" stroke-width="2.5" fill="none"/>
+  <polygon points="880,105 894,104 887,117" fill="#10B981"/>
+  <rect x="896" y="75" width="256" height="80" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+  <text x="914" y="105" font-size="13" font-weight="700" fill="#065F46">Cache HIT (&lt; 2ms)</text>
+  <text x="914" y="126" font-size="11" fill="#059669">Returns cached JSON immediately</text>
+  <text x="914" y="142" font-size="11" fill="#059669">Zero PostgreSQL roundtrips</text>
+
+  <!-- Branch MISS -->
+  <path d="M 816 205 L 885 255" stroke="#2563EB" stroke-width="2.5" fill="none"/>
+  <polygon points="887,248 894,261 880,259" fill="#2563EB"/>
+  <rect x="896" y="215" width="256" height="95" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="914" y="245" font-size="13" font-weight="700" fill="#1E3A8A">Cache MISS</text>
+  <text x="914" y="266" font-size="11" fill="#2563EB">1. Query Prisma (WHERE hospitalId)</text>
+  <text x="914" y="284" font-size="11" fill="#2563EB">2. Store result in cache (60s TTL)</text>
+  <text x="914" y="300" font-size="11" fill="#2563EB">3. Return JSON response</text>
+</svg>

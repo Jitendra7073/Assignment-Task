@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif">
+  <rect width="1200" height="520" rx="20" fill="#F8FAFC"/>
+  <text x="48" y="48" font-size="22" font-weight="700" fill="#0F294D">HMS 360 — Multi-Tenant PostgreSQL Schema (8 Tables)</text>
+  <text x="48" y="72" font-size="13" fill="#64748B">Every tenant-scoped table carries a foreign key &amp; composite index on hospitalId</text>
+
+  <!-- Central Hub: Hospital -->
+  <rect x="460" y="100" width="280" height="105" rx="12" fill="#FFFFFF" stroke="#0F294D" stroke-width="2"/>
+  <rect x="460" y="100" width="280" height="34" rx="12" fill="#0F294D"/>
+  <rect x="460" y="122" width="280" height="12" fill="#0F294D"/>
+  <text x="480" y="122" font-size="14" font-weight="700" fill="#FFFFFF">Hospital (Tenant Root)</text>
+  <text x="480" y="154" font-size="12" fill="#334155">• id (UUID PK) · code (UNIQUE)</text>
+  <text x="480" y="174" font-size="12" fill="#334155">• name · createdAt</text>
+  <text x="480" y="194" font-size="11" font-weight="600" fill="#2563EB">1 : N isolation root for all 7 tables</text>
+
+  <!-- Connector lines from Hospital -->
+  <path d="M 460 152 L 290 152" stroke="#94A3B8" stroke-width="2"/>
+  <path d="M 740 152 L 910 152" stroke="#94A3B8" stroke-width="2"/>
+  <path d="M 520 205 L 180 265" stroke="#94A3B8" stroke-width="2"/>
+  <path d="M 570 205 L 450 265" stroke="#94A3B8" stroke-width="2"/>
+  <path d="M 630 205 L 740 265" stroke="#94A3B8" stroke-width="2"/>
+  <path d="M 680 205 L 1010 265" stroke="#94A3B8" stroke-width="2"/>
+  <path d="M 600 205 L 600 395" stroke="#2563EB" stroke-width="2" stroke-dasharray="4 3"/>
+
+  <!-- User -->
+  <rect x="48" y="100" width="242" height="105" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="48" y="100" width="242" height="32" rx="12" fill="#2563EB"/>
+  <rect x="48" y="120" width="242" height="12" fill="#2563EB"/>
+  <text x="64" y="121" font-size="13" font-weight="700" fill="#FFFFFF">User</text>
+  <text x="64" y="152" font-size="11" fill="#334155">• id · hospitalId (FK)</text>
+  <text x="64" y="170" font-size="11" fill="#334155">• email (UNIQUE) · passwordHash</text>
+  <text x="64" y="188" font-size="11" fill="#2563EB">• role (ADMIN | RECEPTIONIST)</text>
+
+  <!-- Department -->
+  <rect x="910" y="100" width="242" height="105" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="910" y="100" width="242" height="32" rx="12" fill="#7C3AED"/>
+  <rect x="910" y="120" width="242" height="12" fill="#7C3AED"/>
+  <text x="926" y="121" font-size="13" font-weight="700" fill="#FFFFFF">Department</text>
+  <text x="926" y="152" font-size="11" fill="#334155">• id · hospitalId (FK)</text>
+  <text x="926" y="170" font-size="11" fill="#334155">• name · color</text>
+  <text x="926" y="188" font-size="11" fill="#7C3AED">• @@unique([hospitalId, name])</text>
+
+  <!-- Patient -->
+  <rect x="48" y="265" width="250" height="105" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="48" y="265" width="250" height="32" rx="12" fill="#0F294D"/>
+  <rect x="48" y="285" width="250" height="12" fill="#0F294D"/>
+  <text x="64" y="286" font-size="13" font-weight="700" fill="#FFFFFF">Patient</text>
+  <text x="64" y="317" font-size="11" fill="#334155">• id · hospitalId (FK)</text>
+  <text x="64" y="335" font-size="11" fill="#334155">• patientCode · name · gender</text>
+  <text x="64" y="353" font-size="11" fill="#64748B">• @@index([hospitalId, gender])</text>
+
+  <!-- Doctor -->
+  <rect x="330" y="265" width="240" height="105" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="330" y="265" width="240" height="32" rx="12" fill="#0F294D"/>
+  <rect x="330" y="285" width="240" height="12" fill="#0F294D"/>
+  <text x="346" y="286" font-size="13" font-weight="700" fill="#FFFFFF">Doctor</text>
+  <text x="346" y="317" font-size="11" fill="#334155">• id · hospitalId (FK)</text>
+  <text x="346" y="335" font-size="11" fill="#334155">• departmentId (FK) · name</text>
+  <text x="346" y="353" font-size="11" fill="#059669">• isAvailable (Boolean)</text>
+
+  <!-- PatientReport -->
+  <rect x="630" y="265" width="240" height="105" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="630" y="265" width="240" height="32" rx="12" fill="#64748B"/>
+  <rect x="630" y="285" width="240" height="12" fill="#64748B"/>
+  <text x="646" y="286" font-size="13" font-weight="700" fill="#FFFFFF">PatientReport</text>
+  <text x="646" y="317" font-size="11" fill="#334155">• id · hospitalId (FK)</text>
+  <text x="646" y="335" font-size="11" fill="#334155">• patientId (FK) · reportType</text>
+  <text x="646" y="353" font-size="11" fill="#64748B">• createdAt</text>
+
+  <!-- Transaction -->
+  <rect x="902" y="265" width="250" height="105" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="902" y="265" width="250" height="32" rx="12" fill="#DB2777"/>
+  <rect x="902" y="285" width="250" height="12" fill="#DB2777"/>
+  <text x="918" y="286" font-size="13" font-weight="700" fill="#FFFFFF">Transaction</text>
+  <text x="918" y="317" font-size="11" fill="#334155">• id · hospitalId (FK)</text>
+  <text x="918" y="335" font-size="11" fill="#334155">• patientId · appointmentId (FK)</text>
+  <text x="918" y="353" font-size="11" fill="#DB2777">• amount (Decimal) · status (PAID)</text>
+
+  <!-- Appointment (Core Fact Table) -->
+  <rect x="330" y="395" width="540" height="98" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="330" y="395" width="540" height="32" rx="12" fill="#2563EB"/>
+  <rect x="330" y="415" width="540" height="12" fill="#2563EB"/>
+  <text x="348" y="416" font-size="13" font-weight="700" fill="#FFFFFF">Appointment (Core Analytics Fact Table)</text>
+  <text x="348" y="446" font-size="11" fill="#1E3A8A">• hospitalId · patientId · doctorId · departmentId (FKs)</text>
+  <text x="348" y="464" font-size="11" fill="#1E3A8A">• sessionType (VISIT | CONSULTATION) · status (PENDING | IN_PROGRESS | COMPLETED | CANCELLED)</text>
+  <text x="348" y="482" font-size="11" font-weight="600" fill="#2563EB">• Composite Indexes: [hospitalId, scheduledAt] · [hospitalId, status, scheduledAt] · [patientId, scheduledAt]</text>
+</svg>

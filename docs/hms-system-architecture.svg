@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif">
+  <rect width="1200" height="540" rx="20" fill="#F8FAFC"/>
+  <text x="48" y="54" font-size="24" font-weight="700" fill="#0F294D">HMS 360 — Full-Stack Multi-Tenant System Architecture</text>
+  <text x="48" y="80" font-size="14" fill="#64748B">Next.js 16 App Router (Port 5173)  ↔  NestJS 12 REST API (Port 3000)  ↔  PostgreSQL + Prisma 6</text>
+
+  <!-- Tier 1: Frontend -->
+  <rect x="48" y="115" width="320" height="370" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="48" y="115" width="320" height="48" rx="16" fill="#0F294D"/>
+  <rect x="48" y="147" width="320" height="16" fill="#0F294D"/>
+  <text x="70" y="145" font-size="15" font-weight="700" fill="#FFFFFF">Web Client · Next.js 16 (:5173)</text>
+
+  <rect x="72" y="185" width="272" height="58" rx="10" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="88" y="210" font-size="13" font-weight="700" fill="#1E3A8A">AuthContext + /auth/me</text>
+  <text x="88" y="230" font-size="11" fill="#3B82F6">JWT Bearer token · DB-backed profile</text>
+
+  <rect x="72" y="258" width="272" height="58" rx="10" fill="#F5F3FF" stroke="#DDD6FE"/>
+  <text x="88" y="283" font-size="13" font-weight="700" fill="#5B21B6">TanStack Query v5</text>
+  <text x="88" y="303" font-size="11" fill="#7C3AED">Parallel fetch · Date-keyed · keepPreviousData</text>
+
+  <rect x="72" y="331" width="272" height="58" rx="10" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="88" y="356" font-size="13" font-weight="700" fill="#065F46">Recharts + Custom UI</text>
+  <text x="88" y="376" font-size="11" fill="#059669">CustomSelect · DateRangePicker · Responsive</text>
+
+  <rect x="72" y="404" width="272" height="58" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="88" y="429" font-size="13" font-weight="700" fill="#334155">Role-Aware Dashboard</text>
+  <text x="88" y="449" font-size="11" fill="#64748B">ADMIN (full) vs RECEPTIONIST (restricted)</text>
+
+  <!-- Arrow 1 -->
+  <line x1="368" y1="300" x2="432" y2="300" stroke="#2563EB" stroke-width="2.5"/>
+  <polygon points="432,293 446,300 432,307" fill="#2563EB"/>
+  <text x="376" y="286" font-size="11" font-weight="600" fill="#2563EB">HTTPS / JWT</text>
+
+  <!-- Tier 2: Backend -->
+  <rect x="448" y="115" width="336" height="370" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="448" y="115" width="336" height="48" rx="16" fill="#2563EB"/>
+  <rect x="448" y="147" width="336" height="16" fill="#2563EB"/>
+  <text x="470" y="145" font-size="15" font-weight="700" fill="#FFFFFF">API Server · NestJS 12 (:3000)</text>
+
+  <rect x="472" y="182" width="288" height="46" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="488" y="203" font-size="12" font-weight="700" fill="#0F294D">1. Global ValidationPipe</text>
+  <text x="488" y="219" font-size="11" fill="#64748B">whitelist · forbidNonWhitelisted · from &lt;= to</text>
+
+  <rect x="472" y="238" width="288" height="46" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="488" y="259" font-size="12" font-weight="700" fill="#1E3A8A">2. Global JwtAuthGuard (APP_GUARD)</text>
+  <text x="488" y="275" font-size="11" fill="#2563EB">Extracts { userId, hospitalId, role }</text>
+
+  <rect x="472" y="294" width="288" height="46" rx="8" fill="#FEF3C7" stroke="#FCD34D"/>
+  <text x="488" y="315" font-size="12" font-weight="700" fill="#92400E">3. Global RolesGuard (APP_GUARD)</text>
+  <text x="488" y="331" font-size="11" fill="#B45309">Enforces @Roles(Role.ADMIN) on financials</text>
+
+  <rect x="472" y="350" width="288" height="52" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="488" y="372" font-size="12" font-weight="700" fill="#065F46">4. TenantCacheInterceptor (Global)</text>
+  <text x="488" y="389" font-size="11" fill="#059669">Key: hospital:{hospitalId}:{url} · 60s TTL</text>
+
+  <rect x="472" y="412" width="288" height="52" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="488" y="434" font-size="12" font-weight="700" fill="#0F294D">5. Services (Dashboard · Appts · Doctors)</text>
+  <text x="488" y="451" font-size="11" fill="#475569">SQL CTEs + Indexed Prisma Aggregations</text>
+
+  <!-- Arrow 2 -->
+  <line x1="784" y1="300" x2="848" y2="300" stroke="#0F294D" stroke-width="2.5"/>
+  <polygon points="848,293 862,300 848,307" fill="#0F294D"/>
+  <text x="794" y="286" font-size="11" font-weight="600" fill="#0F294D">Prisma 6</text>
+
+  <!-- Tier 3: Database -->
+  <rect x="864" y="115" width="288" height="370" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="864" y="115" width="288" height="48" rx="16" fill="#0F294D"/>
+  <rect x="864" y="147" width="288" height="16" fill="#0F294D"/>
+  <text x="886" y="145" font-size="15" font-weight="700" fill="#FFFFFF">PostgreSQL · Neon / Local</text>
+
+  <rect x="888" y="185" width="240" height="125" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-dasharray="5 3"/>
+  <text x="904" y="210" font-size="13" font-weight="700" fill="#1E3A8A">Hospital A · City General</text>
+  <text x="904" y="232" font-size="11" fill="#334155">• 150 Patients · 15 Doctors</text>
+  <text x="904" y="252" font-size="11" fill="#334155">• 300 Appointments (60 days)</text>
+  <text x="904" y="272" font-size="11" fill="#334155">• 244 Transactions · 40 Reports</text>
+  <text x="904" y="292" font-size="11" font-weight="600" fill="#2563EB">Scoped by hospitalId = CGH</text>
+
+  <rect x="888" y="332" width="240" height="125" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-dasharray="5 3"/>
+  <text x="904" y="357" font-size="13" font-weight="700" fill="#5B21B6">Hospital B · Apollo Metro</text>
+  <text x="904" y="379" font-size="11" fill="#334155">• 150 Patients · 15 Doctors</text>
+  <text x="904" y="399" font-size="11" fill="#334155">• 300 Appointments (60 days)</text>
+  <text x="904" y="419" font-size="11" fill="#334155">• 247 Transactions · 40 Reports</text>
+  <text x="904" y="439" font-size="11" font-weight="600" fill="#7C3AED">Scoped by hospitalId = AMC</text>
+</svg>

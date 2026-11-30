@@ -1,32 +1,18 @@
-# React + TypeScript + Vite
+# HMS 360 — Web Dashboard (`web/`)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS v4 + TanStack Query v5 + Recharts.
 
-Currently, two official plugins are available:
+- **Deployed on Vercel:** https://web-rho-rust-88.vercel.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Architecture Highlights
+- **Routes (`src/app/`):** `/login` (with DB-backed Test Account dropdown) and `/dashboard` (protected via `ProtectedRoute` + `GET /api/v1/auth/me`).
+- **Parallel Data Fetching (`src/hooks/useDashboardQueries.ts`):** All 6 live widgets fetch concurrently via TanStack Query with `placeholderData: keepPreviousData` and auto-refresh when the global date range changes.
+- **Reusable Custom Controls (`src/components/common/`):** `CustomSelect`, `DateRangePicker` (custom calendar popover + presets), `WidgetCard` (equal-height grid cards), and `WidgetState` (loading/empty/error handling).
+- **Responsive Layout:** Mobile slide-over sidebar drawer, clickable top-right user profile popover, and responsive `xl:grid-cols-12` 5-row grid matching `Dashboard_v1`.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Commands
+```bash
+npm install
+npm run dev     # http://localhost:5173
+npm run build   # next build (Turbopack + TypeScript)
 ```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
