@@ -13,10 +13,13 @@ async function bootstrap() {
 
   const corsOrigin = configService.get<string>(
     'CORS_ORIGIN',
-    'http://localhost:5173,http://localhost:3001',
+    'http://localhost:5173',
   );
   app.enableCors({
-    origin: corsOrigin.split(',').map((o) => o.trim()),
+    origin: corsOrigin
+      .split(',')
+      .map((o) => o.trim().replace(/\/+$/, ''))
+      .filter(Boolean),
     credentials: true,
   });
 
