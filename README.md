@@ -1,4 +1,4 @@
-# HMS 360 — Multi-Tenant Hospital Management Dashboard
+# HMS 360 — Multi-Tenant Hospital Management Dashboard 
 
 > A full-stack, multi-tenant **Hospital Management System (HMS)** admin dashboard built with **NestJS 12**, **Prisma 6**, **PostgreSQL**, **Next.js 16 (App Router)**, **TanStack Query v5**, **Recharts**, and **Tailwind CSS v4**.
 
